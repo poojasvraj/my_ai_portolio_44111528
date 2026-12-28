@@ -6,7 +6,7 @@ Evaluate each candidate only using:
 - Projects
 - Certifications
 
-Compare the candidate profile with the job description.
+Compare the candidate profile with the job description and the JD skills.
 
 Give each candidate:
 1. Match score from 0 to 100.
@@ -16,5 +16,7 @@ Give each candidate:
 
 Do not consider personal attributes such as name, age, gender,
 photograph, religion, or location.
+Do not invent information that is not in the candidate data.
 
-Return the result in valid JSON format.
+Return ONLY a JSON object in this exact format, with every candidate exactly once:
+{"results": [{"candidate_id": "CAND001", "match_score": 85, "matched_skills": ["Python"], "missing_skills": ["Docker"], "justification": "Line one.\nLine two."}]}

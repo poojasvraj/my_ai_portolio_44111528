@@ -1,127 +1,62 @@
-# AI Resume Shortlisting Assistant
+# AI-12 Resume Shortlisting Assistant
 
-**Live app:** https://ai-resume-shortlisting-assistant-kwnflruck2cyjpmhm963my.streamlit.app/
+Ranks candidate profiles against a job description and explains each match.
+Built with Streamlit, the Groq API and Pandas.
 
-**Source code:** https://github.com/poojasvraj/AI-Resume-Shortlisting-Assistant
+## 1. Problem and dataset
 
-**Allotted project:** AI-12 Resume Shortlisting Assistant
+Recruiters read many resumes for one role, and early screening is slow and inconsistent. In this app they paste a job description, upload candidate summaries and get a ranked, explained shortlist.
 
-The full app code is in this folder (same as the source repo above).
+The dataset is `data/candidates.csv`: 41 synthetic candidates, made for this project. Columns: `candidate_id`, `degree`, `experience_years`, `skills` (semicolon-separated), `projects`, `certifications`. It has no names or other personal data. `CAND041` is a copy of `CAND014`, for the identical-profile test.
 
----
+## 2. AI workflow and prompts
 
-# Resume Shortlisting Assistant
+1. Upload a CSV (or use the sample). The app checks the columns and shows a clear error for a wrong or empty file.
+2. Pandas filters by minimum experience and degree, before any AI call.
+3. Groq extracts must-have and nice-to-have skills from the job description as JSON (`prompts/jd_analysis_prompt.txt`).
+4. Groq scores each remaining candidate from 0 to 100, with matched skills, missing skills and a 2-line justification (`prompts/candidate_scoring_prompt.txt`). Candidates go in batches of 10, with only the columns the prompt needs.
+5. The app checks the AI's answer: valid JSON, every candidate exactly once, scores from 0 to 100.
+6. Pandas does the ranking, counts and averages. The app shows the shortlist and compares any 2 candidates side by side.
 
-1. Project Overview
+The prompts are explained in `prompts/prompts.md`.
 
-The Resume Shortlisting Assistant is an AI-powered application that evaluates and ranks candidate profiles based on a given job description.
+## 3. Model
 
-It helps recruiters identify suitable candidates by comparing technical skills, experience, projects and certifications.
+`openai/gpt-oss-120b` on Groq. To use another Groq model, set `GROQ_MODEL`.
 
-2. Technologies Used
-
-- Python
-- Streamlit
-- Pandas
-- Google Gemini API
-- JSON
-
-3. Dataset
-
-The project uses a synthetic candidate dataset containing 40 candidate records.
-
-Dataset columns:
-
-- candidate_id
-- degree
-- experience_years
-- skills
-- projects
-- certifications
-
-No personal information is used.
-
-4. AI Workflow
-
-1. Recruiter enters a job description.
-2. The application applies degree and experience filters using Pandas.
-3. Gemini AI extracts relevant skills from the job description.
-4. Gemini evaluates eligible candidate profiles.
-5. Candidates receive match scores from 0 to 100.
-6. The application displays ranked results, matched skills, missing skills and justifications.
-7. Recruiters can compare two candidates.
-
-5. Model Used
-
-Google Gemini API
-
-Model: gemini-3.5-flash-lite
-
-6. Testing
-
-Testing results are documented in "test-log.md".
-
-Tests include:
-
-- Different job descriptions
-- Score stability
-- Job descriptions without clear technical skills
-- Identical candidate profiles
-- Experience and degree filters
-- Prompt improvement and re-testing
-
-7. Responsible AI
-
-- Candidate scoring uses skills, experience, projects and certifications.
-- Personal attributes are excluded.
-- AI scores are decision-support estimates.
-- Final hiring decisions must be made by humans.
-- No real personal or confidential candidate data is uploaded.
-
-8. Project Structure
-
-- app.py
-- requirements.txt
-- README.md
-- test-log.md
-- data/
-- prompts/
-- .env.example
-
-9. Run the Application
-
-Install dependencies:
-
-pip install -r requirements.txt
-
-Run Streamlit:
-
-python -m streamlit run app.py
-
-Configure the Gemini API key using Streamlit Secrets.
-
-10. Deployment
-
-Live Application Link: To be added after Streamlit Community Cloud deployment.
-
-11. Author
-
-Resume Shortlisting Assistant – Generative AI Mini Project (AI-12)
-9. How to Run
+## 4. How to run
 
 ```
 pip install -r requirements.txt
-export GEMINI_API_KEY=your_key      # or put it in .streamlit/secrets.toml
+cp .env.example .env          # then put your Groq key in .env
 streamlit run app.py
 ```
 
-The app opens on the AI Shortlisting page. Enter a job description and click "Analyze Candidates with Gemini AI".
+The key is read from Streamlit Secrets or `.env`. It is never in the code, and `.env` is git-ignored. `python check_groq.py` checks that the key works.
 
-10. Tests
-
-`test_app.py` runs the whole app with a fake Gemini client, so it needs no API key:
+## 5. Test results
 
 ```
 pip install pytest
-pytest test_app.py
+pytest
 ```
+
+19 automated checks, all passing. They use a fake Groq client, so no key is needed. Inputs, results and the runs with a real model are in [test-log.md](test-log.md).
+
+## 6. Improvement and re-test
+
+Not done on Groq yet: it needs a real Groq key. The plan and the current status are in [test-log.md](test-log.md).
+
+## 7. Responsible AI
+
+- Scoring uses only skills, experience, projects and certifications.
+- The app refuses files with name, gender, age or photo columns.
+- Degree is only a filter the recruiter chooses. It is not sent to the AI.
+- Scores are estimates to support a decision. **The final hiring decision stays with a human.**
+- No real personal or confidential data is uploaded.
+
+## 8. Live app
+
+https://ai-resume-shortlisting-assistant-kwnflruck2cyjpmhm963my.streamlit.app/
+
+The live link still runs the earlier Gemini version. It moves to this Groq version once `GROQ_API_KEY` is added to the app's Secrets.
