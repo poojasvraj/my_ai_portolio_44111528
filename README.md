@@ -9,7 +9,7 @@
 - Comparing AI tools: ChatGPT, Gemini, Claude, Copilot
 - Spotting hallucinations and defending against prompt injection
 - Python, Pandas, Streamlit
-- Google Gemini API (`google-genai`) with strict JSON output
+- Groq API and Google Gemini API with strict JSON output
 - Testing AI apps with a fake model client (pytest + Streamlit AppTest)
 - Git and GitHub, deploying on Streamlit Community Cloud
 - Also: Java and Spring Boot, React ([Java-FSD-Exercise](https://github.com/poojasvraj/Java-FSD-Exercise))
@@ -28,20 +28,20 @@
 
 **Live app:** https://ai-resume-shortlisting-assistant-kwnflruck2cyjpmhm963my.streamlit.app/
 
-The app opens on the AI Shortlisting page. Enter a job description and click **Analyze Candidates with Gemini AI**.
+The app opens on the AI Shortlisting page. Enter a job description and click the **Analyze Candidates** button. The live link still runs the earlier Gemini version; the code in `Mini Project` uses Groq, as the assignment asks.
 
 Run it locally:
 
 ```
 cd "Mini Project"
 pip install -r requirements.txt
-export GEMINI_API_KEY=your_key
+cp .env.example .env          # then put your Groq key in .env
 streamlit run app.py
 ```
 
-Test without an API key (uses a fake Gemini client):
+Test without an API key (uses a fake Groq client):
 
 ```
 pip install pytest
-pytest test_app.py
+pytest
 ```

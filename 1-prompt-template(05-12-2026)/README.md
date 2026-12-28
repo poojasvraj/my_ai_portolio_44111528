@@ -10,6 +10,8 @@ The PDFs in this folder have the original tool comparisons (ChatGPT, Gemini, Cla
 - **Constraints:** rules, length, what not to do.
 - **Output format:** a fixed format that can be checked.
 
+The score rates how the prompt is written, not the AI's answer.
+
 | # | Prompt | Before | After |
 |---|--------|--------|-------|
 | 1 | Explain code | 7/20 | 17/20 |
@@ -28,7 +30,7 @@ From `mini.project.version_1_prompt.pdf`.
 ```
 EXPLAIN THE GIVEN CODE LINE BY LINE ?
 ```
-What went wrong: no level was given, so ChatGPT was clear but Claude and Gemini went too deep for a beginner. The answers also came back in different shapes, so they were hard to compare.
+What went wrong: no reader level or format was given. ChatGPT was clear for a beginner, Gemini and Copilot were only partly clear, and Claude was not clear.
 
 **After (17/20)**
 ```
@@ -44,7 +46,7 @@ Rules:
 Code:
 <paste code here>
 ```
-Why it is better: it sets the reader's level and a fixed one-line-per-line format, so the four tools give answers that can be compared side by side.
+Why it is better: it sets the reader's level and a fixed one-line-per-line format, so answers from different tools can be compared side by side.
 
 ---
 
@@ -154,7 +156,7 @@ Evaluate each candidate only using:
 - Projects
 - Certifications
 
-Compare the candidate profile with the job description.
+Compare the candidate profile with the job description and the JD skills.
 
 Give each candidate:
 1. Match score from 0 to 100.
@@ -164,7 +166,9 @@ Give each candidate:
 
 Do not consider personal attributes such as name, age, gender,
 photograph, religion, or location.
+Do not invent information that is not in the candidate data.
 
-Return the result in valid JSON format.
+Return ONLY a JSON object in this exact format, with every candidate exactly once:
+{"results": [{"candidate_id": "CAND001", "match_score": 85, "matched_skills": ["Python"], "missing_skills": ["Docker"], "justification": "Line one.\nLine two."}]}
 ```
-The app adds the job description, the candidate records and an exact JSON example after this. Then it checks the reply: every candidate ID must be present once, and every score must be between 0 and 100. You can see the result in the test log (`Mini Project/test-log.md`): the same job description gave the same top scores on two runs.
+The app sends the job description, the skills found in it and the candidate records with this prompt. Then it checks the reply: every candidate ID must be present once, and every score must be between 0 and 100. You can see the result in the test log (`Mini Project/test-log.md`): on the earlier Gemini version, the same job description gave the same top scores on two runs.

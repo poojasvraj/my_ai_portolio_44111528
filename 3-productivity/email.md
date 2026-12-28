@@ -25,9 +25,9 @@ I am submitting my mini project, the AI-12 Resume Shortlisting Assistant.
 Live app: https://ai-resume-shortlisting-assistant-kwnflruck2cyjpmhm963my.streamlit.app/
 Code: https://github.com/poojasvraj/my_ai_portolio_44111528/tree/main/Mini%20Project
 
-The app ranks candidate profiles against a job description using Google Gemini,
-after filtering by degree and experience. I tested it with three job roles and a
-score-stability check, and added an automated test that runs without an API key.
+The app ranks candidate profiles against a job description using the Groq API,
+after filtering by degree and experience. It has 19 automated
+checks that run without an API key, and the test log is in the same folder.
 
 Please let me know if you would like a short demo.
 
@@ -35,4 +35,4 @@ Thank you,
 poojasvraj
 ```
 
-**What I checked:** both links open, and every claim matches the README and test log (three job roles plus one stability test). The email does not call the scores "accurate", because they are estimates.
+**What I checked:** both links open, and every claim matches the README and test log (19 automated checks). The email does not call the scores "accurate", because they are estimates.
