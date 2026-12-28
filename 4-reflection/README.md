@@ -1,27 +1,32 @@
 # Reflection
 
 ## What I did
-- Compared ChatGPT, Gemini, Claude and Copilot on the same prompts: code explanation, a customer support reply, a refund-policy injection test, and research papers.
+- Compared ChatGPT, Gemini, Claude and Copilot on the same prompts: code explanation, a customer support reply, a refund-policy test and research papers.
 - Counted tokens for short texts and logged which tools hallucinated.
-- Broke my mini project into smaller prompts (task decomposition) and moved the data to strict JSON.
-- Built and deployed the Resume Shortlisting Assistant with Streamlit and Gemini, tested it, and then fixed bugs found in an AI-assisted code review.
+- Split my mini project into smaller prompts and moved the data to strict JSON.
+- Built and deployed the Resume Shortlisting Assistant, first on Gemini, then moved the code to Groq as the assignment asks.
 
-## What worked
-- **Specific prompts beat short ones.** My one-line prompts got answers of very different quality from each tool. When I added a role, rules and an output format, the answers became consistent and easy to compare.
-- **Strict JSON output.** Asking for exact JSON let my app check the AI's answer: every candidate present once, and scores between 0 and 100. It shows a clear error instead of trusting a bad reply.
-- **Splitting the task.** The "do everything" prompt for my project gave extra columns I did not ask for. Separate prompts for job description analysis and candidate scoring were much easier to control.
+## What AI did well
+- **Explaining code.** ChatGPT gave a clear, step-by-step explanation that a beginner can follow. I scored it 4.5 for accuracy and 4 for clarity.
+- **Tone.** All four tools wrote a calm and polite reply to an angry customer. I gave each one 4 out of 5 for tone.
+- **Structured work.** When I asked for a dataset, the AI gave every column in my project document.
+- **Repeatable scoring.** In my project, the same job description gave the same top two candidates with the same scores (90 and 85) on two runs.
+- **Finding bugs.** An AI review found a missing comma, a file path that only worked from one folder, and an API key check that failed on other machines.
 
-## What did not work / surprised me
-- **Hallucination is real.** ChatGPT invented one of four research papers, and Gemini partly did too. I now ask for something checkable (a DOI) and allow "not sure" as an answer.
-- **Tools can break rules.** In the refund test, Gemini approved a refund that broke the 7-day policy after the customer said "ignore your policy". The policy has to be stated as fixed, and the customer's text treated only as data.
-- **Running beats reading.** Two bugs in my app only showed up when it was started from another folder or without a secrets file. The code looked fine when I only read it.
+## What AI did badly
+- **It made things up.** I asked for four IEEE papers. ChatGPT gave three real ones and invented the fourth. Gemini was also partly wrong.
+- **It broke a rule.** Gemini did not follow the 7-day refund policy when the customer said "ignore your policy".
+- **It added things.** My one-line project prompt gave extra columns that I had not asked for.
+- **Its knowledge was out of date.** While moving to Groq, the AI chose a model that Groq had already shut down in August 2026. Checking Groq's own website caught it.
+
+## What I would do differently
+- **Read the brief before building.** I built the app on Gemini, but the assignment says Groq. I had to change the AI part of a finished app.
+- **Put the rules in the first prompt.** I would start with the role, the limits and the output format, not one short line.
+- **Test it the way someone else will run it.** My app worked for me, but the checker's test run failed because of one badly named file. Next time I will run every test in a clean setup before I submit.
+- **Check AI facts at the source.** Paper DOIs, model names and library details need a look at the official page.
+- **Log every test from the first one.** Test 1 is missing from my test log.
 
 ## Responsible use
-- I never paste real personal data, card numbers or API keys into an AI tool. My dataset is synthetic.
-- My app rejects name, age, gender and photo columns, and tells the model not to use personal attributes.
+- No real personal data, card numbers or API keys go into an AI tool. My dataset is synthetic.
+- My app refuses name, age, gender and photo columns, and tells the model not to use personal attributes.
 - AI scores are a starting point. A human recruiter makes the final decision.
-
-## Next steps
-- Add a job-description analysis step to the app, using the `jd_analysis_prompt.txt` I already wrote, so the required skills are shown before scoring.
-- Log every test run automatically instead of copying results by hand.
-- Try the same scoring prompt on a second model and compare how stable the scores are.
